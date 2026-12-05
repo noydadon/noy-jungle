@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noy Jungle</title>
+    <!-- external CSS file -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts: Lilita One (titles) and Nunito (text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Shown only if the browser blocks the background music until the user interacts -->
+    <div class="start-screen" id="startScreen" hidden>
+        <div class="start-box">
+            <p class="start-emoji" aria-hidden="true">🌴</p>
+            <h2>Welcome to Noy's Jungle</h2>
+            <p>Turn up your speakers and step inside.</p>
+            <button class="btn btn-big" id="enterButton" type="button">Enter the jungle</button>
+        </div>
+    </div>
+
+    <!-- ===== Header ===== -->
+    <header class="top">
+        <h1>Noy's Jungle</h1>
+        <p class="subtitle">Click an animal or press its key on the keyboard to hear it.</p>
+
+        <!-- music controls -->
+        <div class="controls">
+            <button class="btn btn-round" id="musicButton" type="button" aria-pressed="true" title="Background music on / off">🔊</button>
+            <label class="volume">
+                <span>Music</span>
+                <input type="range" id="volumeSlider" min="0" max="100" value="40">
+            </label>
+        </div>
+
+        <!-- mode tabs -->
+        <nav class="tabs" aria-label="Mode">
+            <button class="tab active" type="button" data-mode="explore">Explore</button>
+            <button class="tab" type="button" data-mode="game">Guess the sound</button>
+        </nav>
+        <img class="leaves" src="images/leaves.svg" alt="">
+    </header>
+
+    <main>
+        <!-- ===== Game panel (visible in game mode only) ===== -->
+        <section class="game-panel" id="gamePanel" hidden>
+            <div class="game-stats">
+                <p>Round <strong id="roundText">0/10</strong></p>
+                <p>Score <strong id="scoreText">0</strong></p>
+                <p>Best <strong id="bestText">0</strong></p>
+            </div>
+            <p class="game-message" id="gameMessage">Listen to a sound and pick the animal that made it.</p>
+            <div class="game-buttons">
+                <button class="btn" id="startGameButton" type="button">Start game</button>
+                <button class="btn btn-light" id="replayButton" type="button" disabled>🔁 Play the sound again</button>
+            </div>
+        </section>
+
+        <!-- ===== Animal cards are built by script.js ===== -->
+        <section class="jungle" id="jungle" aria-label="Animals"></section>
+
+        <!-- ===== Info line under the cards ===== -->
+        <p class="now-playing" id="nowPlaying" aria-live="polite">The jungle is quiet... for now.</p>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="bottom">
+        <p>Made by Noy Dadon · Web course, Ben-Gurion University</p>
+        <p class="credits">Photos: Unsplash and open-source projects on GitHub. Animal sounds: open-source sound collections. Background rhythm: created from the course drum kit sounds.</p>
+    </footer>
+
+    <!-- small message that appears for a moment (e.g. an unknown key) -->
+    <div class="toast" id="toast" role="status"></div>
+
+    <!-- external JavaScript file -->
+    <script src="script.js"></script>
+</body>
+
+</html>
